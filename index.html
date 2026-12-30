@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Esmeralda — Con amor, Christian</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- QRCode.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#fdf4f5',
+                        offwhite: '#fffafa',
+                        ink: '#3a1f24',
+                        muted: '#8c5a63',
+                        wine: '#8B1E2D',
+                        crimson: '#B91C1C',
+                        deeprose: '#991B1B',
+                        blush: '#FFF5F5'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #fdf4f5;
+            background-image: radial-gradient(circle at 20% 10%, rgba(139, 30, 45, 0.07) 0%, transparent 45%),
+                              radial-gradient(circle at 80% 80%, rgba(185, 28, 28, 0.06) 0%, transparent 45%);
+            color: #3a1f24;
+            -webkit-font-smoothing: antialiased;
+        }
+        .soft-shadow {
+            box-shadow: 0 12px 36px -10px rgba(139, 30, 45, 0.15), 0 4px 12px -4px rgba(139, 30, 45, 0.06);
+        }
+        .polaroid-shadow {
+            box-shadow: 0 18px 40px -12px rgba(139, 30, 45, 0.2), 0 4px 10px -2px rgba(139, 30, 45, 0.08);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .delay-1 { animation-delay: 0.08s; opacity: 0; }
+        .delay-2 { animation-delay: 0.16s; opacity: 0; }
+        .delay-3 { animation-delay: 0.24s; opacity: 0; }
+        .delay-4 { animation-delay: 0.32s; opacity: 0; }
+
+        @keyframes floatPetal {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+            15% { opacity: 0.28; }
+            85% { opacity: 0.22; }
+            100% { transform: translateY(-105vh) rotate(25deg) scale(0.9); opacity: 0; }
+        }
+        .floating-heart {
+            position: fixed;
+            bottom: -40px;
+            color: #8B1E2D;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatPetal linear infinite;
+            user-select: none;
+        }
+
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #B91C1C, #8B1E2D 70%, #5c111b 100%);
+            box-shadow: 0 6px 16px -4px rgba(139, 30, 45, 0.55), inset 0 2px 4px rgba(255, 255, 255, 0.28);
+        }
+
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-spinning {
+            animation: spinVinyl 6s linear infinite;
+        }
+
+        input[type="range"].audio-range {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.24);
+            height: 5px;
+            border-radius: 9999px;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].audio-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #fffafa;
+            border: 2px solid #8B1E2D;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        }
+        input[type="range"].audio-range::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #fffafa;
+            border: 2px solid #8B1E2D;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen w-full flex flex-col items-center justify-start py-8 px-4 sm:py-12 relative overflow-x-hidden">
+
+    <!-- 1. Corazones flotando sutilmente en el fondo -->
+    <div aria-hidden="true" class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <span class="floating-heart text-base" style="left: 8%; animation-duration: 15s; animation-delay: 0s;">♥</span>
+        <span class="floating-heart text-xs" style="left: 22%; animation-duration: 19s; animation-delay: 4s;">♡</span>
+        <span class="floating-heart text-sm" style="left: 40%; animation-duration: 17s; animation-delay: 8s;">♥</span>
+        <span class="floating-heart text-lg" style="left: 65%; animation-duration: 21s; animation-delay: 2s;">♡</span>
+        <span class="floating-heart text-sm" style="left: 82%; animation-duration: 16s; animation-delay: 6s;">♥</span>
+        <span class="floating-heart text-xs" style="left: 92%; animation-duration: 20s; animation-delay: 10s;">♥</span>
+    </div>
+
+    <!-- Contenedor Principal (estrictamente vertical y centrado) -->
+    <main class="w-full max-w-md mx-auto flex flex-col items-center gap-8 relative z-10">
+
+        <!-- 2. Encabezado -->
+        <header class="w-full max-w-md mx-auto text-center animate-fade-up flex flex-col items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#8B1E2D]/10 border border-[#8B1E2D]/25 font-sans text-[10px] tracking-[0.22em] uppercase text-[#8B1E2D] font-medium">
+                <span>♥</span> Para ti, con todo mi amor <span>♥</span>
+            </span>
+            <h1 class="font-serif italic text-4xl sm:text-[2.7rem] text-[#8B1E2D] leading-tight mt-1">
+                Para Esmeralda
+            </h1>
+            <div class="flex items-center justify-center gap-3 text-[#8B1E2D]/50 mt-2">
+                <span class="h-px w-16 bg-[#8B1E2D]/25"></span>
+                <span class="text-sm text-[#8B1E2D]">♥</span>
+                <span class="h-px w-16 bg-[#8B1E2D]/25"></span>
+            </div>
+        </header>
+
+        <!-- 3. Reproductor HTML5 Real ("Somos algo - Daniel, Me Estás Matando") -->
+        <section class="w-full max-w-md mx-auto bg-gradient-to-br from-[#4a0e17] via-[#6b1420] to-[#3a0910] text-[#fff5f6] rounded-2xl p-5 sm:p-6 soft-shadow relative overflow-hidden border border-[#8B1E2D]/40 animate-fade-up delay-1">
+            <div class="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-[#B91C1C]/25 blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div id="vinylIcon" class="w-11 h-11 rounded-full bg-[#2a070d] border border-[#f8b4bc]/40 flex items-center justify-center shrink-0">
+                            <div class="w-3.5 h-3.5 rounded-full bg-[#B91C1C] border-2 border-[#fff5f6]"></div>
+                        </div>
+                        <div class="min-w-0">
+                            <h2 class="font-serif italic text-xl leading-tight truncate text-[#fffafa]">Somos algo</h2>
+                            <p class="font-sans text-[10px] tracking-[0.18em] uppercase text-[#f3c6cc] truncate mt-0.5">
+                                Daniel, Me Estás Matando
+                            </p>
+                        </div>
+                    </div>
+
+                    <button id="playToggleBtn" type="button" aria-label="Reproducir o pausar" class="w-11 h-11 rounded-full bg-[#fffafa] text-[#8B1E2D] flex items-center justify-center shrink-0 hover:bg-[#fde8eb] transition active:scale-95 shadow-md">
+                        <svg id="playIcon" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg id="pauseIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Elemento de audio HTML5 real -->
+                <audio id="songAudio" playsinline preload="auto"></audio>
+
+                <!-- Botón directo vinculado a input file -->
+                <div class="flex flex-col items-center gap-2 bg-white/10 border border-white/15 rounded-xl px-3 py-3">
+                    <label for="audioFileInput" class="cursor-pointer w-full sm:w-auto justify-center font-sans text-[10px] tracking-[0.16em] uppercase bg-[#8B1E2D] hover:bg-[#991B1B] border border-[#f8b4bc]/40 text-[#fffafa] px-5 py-2.5 rounded-full transition active:scale-95 inline-flex items-center gap-2 font-medium shadow-sm">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+                        </svg>
+                        Subir canción MP3 / M4A
+                    </label>
+                    <input id="audioFileInput" type="file" accept=".mp3,.m4a,.wav,.ogg,audio/mpeg,audio/mp4,audio/*" class="sr-only">
+                    <p id="audioFileStatus" class="font-sans text-[10px] tracking-[0.06em] text-[#fce7ea] text-center truncate max-w-full px-2.5 py-0.5 rounded-full">
+                        Elige tu archivo MP3 o M4A para escucharla aquí
+                    </p>
+                </div>
+
+                <p class="font-serif italic text-sm text-[#fde8eb] text-center bg-white/10 rounded-lg py-1.5 px-3">
+                    “Porque contigo hasta los días difíciles se sienten hogar.”
+                </p>
+
+                <!-- Barra de progreso interactiva -->
+                <div class="flex flex-col gap-1.5">
+                    <input id="progressSlider" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progreso de la canción" class="audio-range w-full">
+                    <div class="flex justify-between font-sans text-[9px] tracking-widest text-[#f3c6cc]">
+                        <span id="currentTimeLabel">0:00</span>
+                        <span id="totalDurationLabel">0:00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Separador -->
+        <div class="flex items-center justify-center gap-3 text-[#8B1E2D]/50">
+            <span class="h-px w-16 bg-[#8B1E2D]/20"></span>
+            <span class="text-sm text-[#8B1E2D]">♥</span>
+            <span class="h-px w-16 bg-[#8B1E2D]/20"></span>
+        </div>
+
+        <!-- 4. Carta / Dedicatoria con Sello de Lacre -->
+        <section class="w-full max-w-md mx-auto bg-offwhite border border-[#8B1E2D]/25 rounded-2xl px-7 py-10 sm:px-9 sm:py-12 text-center soft-shadow animate-fade-up delay-2 relative">
+            <div id="letterContent" class="transition-all duration-500">
+                <p id="dedicationText" class="font-serif italic text-[1.45rem] sm:text-[1.6rem] leading-[1.55] text-ink">
+                    “Te amo de una forma que no cabe en palabras. Eres mi hogar, mi orgullo y mi persona favorita en el mundo entero.”
+                </p>
+
+                <div class="mt-8 flex flex-col items-center gap-1.5">
+                    <span class="font-sans text-[10px] tracking-[0.26em] uppercase text-[#8B1E2D]">
+                        Con amor,
+                    </span>
+                    <span class="font-serif italic text-3xl text-ink">
+                        Christian
+                    </span>
+                </div>
+            </div>
+
+            <div id="letterClosedState" class="hidden py-4 transition-all duration-500">
+                <p class="font-sans text-[11px] tracking-[0.2em] uppercase text-muted mb-2">Carta guardada en tu corazón</p>
+                <p class="font-serif italic text-2xl text-[#8B1E2D]">Para Esmeralda ♥</p>
+            </div>
+
+            <div class="mt-8 flex flex-col items-center">
+                <button id="toggleLetterBtn" type="button" class="wax-seal font-sans text-[10px] tracking-[0.22em] uppercase text-[#fffafa] px-7 py-2.5 rounded-full transition active:scale-95 hover:brightness-110 inline-flex items-center gap-2">
+                    <span class="text-xs">♥</span>
+                    <span id="toggleLetterLabel">Cerrar</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Separador -->
+        <div class="flex items-center justify-center gap-3 text-[#8B1E2D]/50">
+            <span class="h-px w-16 bg-[#8B1E2D]/20"></span>
+            <span class="text-sm text-[#8B1E2D]">♥</span>
+            <span class="h-px w-16 bg-[#8B1E2D]/20"></span>
+        </div>
+
+        <!-- 5. Galería de 5 Marcos tipo Polaroid -->
+        <section class="w-full max-w-md mx-auto flex flex-col items-center gap-8 animate-fade-up delay-3">
+            <div class="text-center">
+                <p class="font-sans text-[10px] tracking-[0.26em] uppercase text-[#8B1E2D] mb-1">
+                    ♥ Nuestros momentos ♥
+                </p>
+                <h2 class="font-serif italic text-3xl text-ink">
+                    Un pedacito de nuestra historia
+                </h2>
+            </div>
+
+            <div id="polaroidGallery" class="flex flex-col items-center gap-8 w-full">
+                <!-- Polaroid 1 -->
+                <div class="bg-offwhite p-3.5 pb-14 sm:p-4 sm:pb-16 rounded-sm border border-[#8B1E2D]/20 polaroid-shadow w-full max-w-[320px] transform -rotate-2 hover:rotate-0 transition-transform duration-500 relative">
+                    <div class="aspect-[4/5] w-full bg-[#f7e6e8] overflow-hidden rounded-[2px] relative group">
+                        <img id="polaroidImg1"
+                             src="https://placehold.co/600x750/f7e6e8/8B1E2D?text=Foto+1%0ANosotros,+tan+cerca"
+                             alt="Nosotros, tan cerca"
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]">
+                        <label for="photoUpload1" class="cursor-pointer absolute bottom-2.5 right-2.5 bg-[#8B1E2D]/90 hover:bg-[#991B1B] text-[#fffafa] font-sans text-[9px] tracking-[0.16em] uppercase px-3 py-1.5 rounded-full shadow-sm inline-flex items-center gap-1.5 transition active:scale-95">
+                            Subir foto
+                        </label>
+                        <input id="photoUpload1" data-target="polaroidImg1" type="file" accept="image/*" class="polaroid-upload-input sr-only">
+                    </div>
+                    <div class="absolute bottom-3.5 left-0 right-0 text-center px-4">
+                        <p class="font-serif italic text-xl text-[#8B1E2D]">Nosotros, tan cerca</p>
+                    </div>
+                </div>
+
+                <!-- Polaroid 2 -->
+                <div class="bg-offwhite p-3.5 pb-14 sm:p-4 sm:pb-16 rounded-sm border border-[#8B1E2D]/20 polaroid-shadow w-full max-w-[320px] transform rotate-2 hover:rotate-0 transition-transform duration-500 relative">
+                    <div class="aspect-[4/5] w-full bg-[#f7e6e8] overflow-hidden rounded-[2px] relative group">
+                        <img id="polaroidImg2"
+                             src="https://placehold.co/600x750/f7e6e8/8B1E2D?text=Foto+2%0AUna+noche+para+recordar"
+                             alt="Una noche para recordar"
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]">
+                        <label for="photoUpload2" class="cursor-pointer absolute bottom-2.5 right-2.5 bg-[#8B1E2D]/90 hover:bg-[#991B1B] text-[#fffafa] font-sans text-[9px] tracking-[0.16em] uppercase px-3 py-1.5 rounded-full shadow-sm inline-flex items-center gap-1.5 transition active:scale-95">
+                            Subir foto
+                        </label>
+                        <input id="photoUpload2" data-target="polaroidImg2" type="file" accept="image/*" class="polaroid-upload-input sr-only">
+                    </div>
+                    <div class="absolute bottom-3.5 left-0 right-0 text-center px-4">
+                        <p class="font-serif italic text-xl text-[#8B1E2D]">Una noche para recordar</p>
+                    </div>
+                </div>
+
+                <!-- Polaroid 3 -->
+                <div class="bg-offwhite p-3.5 pb-14 sm:p-4 sm:pb-16 rounded-sm border border-[#8B1E2D]/20 polaroid-shadow w-full max-w-[320px] transform -rotate-1 hover:rotate-0 transition-transform duration-500 relative">
+                    <div class="aspect-[4/5] w-full bg-[#f7e6e8] overflow-hidden rounded-[2px] relative group">
+                        <img id="polaroidImg3"
+                             src="https://placehold.co/600x750/f7e6e8/8B1E2D?text=Foto+3%0ABajo+el+cielo+azul"
+                             alt="Bajo el cielo azul contigo"
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]">
+                        <label for="photoUpload3" class="cursor-pointer absolute bottom-2.5 right-2.5 bg-[#8B1E2D]/90 hover:bg-[#991B1B] text-[#fffafa] font-sans text-[9px] tracking-[0.16em] uppercase px-3 py-1.5 rounded-full shadow-sm inline-flex items-center gap-1.5 transition active:scale-95">
+                            Subir foto
+                        </label>
+                        <input id="photoUpload3" data-target="polaroidImg3" type="file" accept="image/*" class="polaroid-upload-input sr-only">
+                    </div>
+                    <div class="absolute bottom-3.5 left-0 right-0 text-center px-4">
+                        <p class="font-serif italic text-xl text-[#8B1E2D]">Bajo el cielo azul contigo</p>
+                    </div>
+                </div>
+
+                <!-- Polaroid 4 -->
+                <div class="bg-offwhite p-3.5 pb-14 sm:p-4 sm:pb-16 rounded-sm border border-[#8B1E2D]/20 polaroid-shadow w-full max-w-[320px] transform rotate-1 hover:rotate-0 transition-transform duration-500 relative">
+                    <div class="aspect-[4/5] w-full bg-[#f7e6e8] overflow-hidden rounded-[2px] relative group">
+                        <img id="polaroidImg4"
+                             src="https://placehold.co/600x750/f7e6e8/8B1E2D?text=Foto+4%0AEn+el+elevador"
+                             alt="Hasta en el elevador somos felices"
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]">
+                        <label for="photoUpload4" class="cursor-pointer absolute bottom-2.5 right-2.5 bg-[#8B1E2D]/90 hover:bg-[#991B1B] text-[#fffafa] font-sans text-[9px] tracking-[0.16em] uppercase px-3 py-1.5 rounded-full shadow-sm inline-flex items-center gap-1.5 transition active:scale-95">
+                            Subir foto
+                        </label>
+                        <input id="photoUpload4" data-target="polaroidImg4" type="file" accept="image/*" class="polaroid-upload-input sr-only">
+                    </div>
+                    <div class="absolute bottom-3.5 left-0 right-0 text-center px-4">
+                        <p class="font-serif italic text-xl text-[#8B1E2D]">Hasta en el elevador somos felices</p>
+                    </div>
+                </div>
+
+                <!-- Polaroid 5 -->
+                <div class="bg-offwhite p-3.5 pb-14 sm:p-4 sm:pb-16 rounded-sm border border-[#8B1E2D]/20 polaroid-shadow w-full max-w-[320px] transform -rotate-2 hover:rotate-0 transition-transform duration-500 relative">
+                    <div class="aspect-[4/5] w-full bg-[#f7e6e8] overflow-hidden rounded-[2px] relative group">
+                        <img id="polaroidImg5"
+                             src="https://placehold.co/600x750/f7e6e8/8B1E2D?text=Foto+5%0ANuestro+caf%C3%A9+favorito"
+                             alt="Nuestro café favorito"
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]">
+                        <label for="photoUpload5" class="cursor-pointer absolute bottom-2.5 right-2.5 bg-[#8B1E2D]/90 hover:bg-[#991B1B] text-[#fffafa] font-sans text-[9px] tracking-[0.16em] uppercase px-3 py-1.5 rounded-full shadow-sm inline-flex items-center gap-1.5 transition active:scale-95">
+                            Subir foto
+                        </label>
+                        <input id="photoUpload5" data-target="polaroidImg5" type="file" accept="image/*" class="polaroid-upload-input sr-only">
+                    </div>
+                    <div class="absolute bottom-3.5 left-0 right-0 text-center px-4">
+                        <p class="font-serif italic text-xl text-[#8B1E2D]">Nuestro café favorito</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Separador -->
+        <div class="flex items-center justify-center gap-3 text-[#8B1E2D]/50">
+            <span class="h-px w-16 bg-[#8B1E2D]/20"></span>
+            <span class="text-sm text-[#8B1E2D]">♥</span>
+            <span class="h-px w-16 bg-[#8B1E2D]/20"></span>
+        </div>
+
+        <!-- 6. Contador de Tiempo Juntos -->
+        <section class="w-full max-w-md mx-auto bg-offwhite border border-[#8B1E2D]/25 rounded-2xl px-5 py-8 sm:px-7 text-center soft-shadow animate-fade-up delay-3">
+            <p class="font-sans text-[10px] tracking-[0.26em] uppercase text-[#8B1E2D] mb-1">
+                ♥ Nuestro tiempo juntos ♥
+            </p>
+            <h2 class="font-serif italic text-2xl sm:text-[1.75rem] text-ink leading-tight">
+                Cada segundo contigo cuenta
+            </h2>
+            <p class="font-sans text-[11px] text-muted mt-1 mb-5">
+                Desde el 7 de octubre de 2023
+            </p>
+
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                <div class="bg-[#fdf4f5] border border-[#8B1E2D]/20 rounded-xl py-3 px-1 flex flex-col items-center justify-center">
+                    <span id="counterYears" class="font-serif font-semibold text-2xl sm:text-3xl text-[#8B1E2D] leading-none">0</span>
+                    <span class="font-sans text-[9px] tracking-[0.18em] uppercase text-muted mt-1.5">Años</span>
+                </div>
+                <div class="bg-[#fdf4f5] border border-[#8B1E2D]/20 rounded-xl py-3 px-1 flex flex-col items-center justify-center">
+                    <span id="counterMonths" class="font-serif font-semibold text-2xl sm:text-3xl text-[#8B1E2D] leading-none">0</span>
+                    <span class="font-sans text-[9px] tracking-[0.18em] uppercase text-muted mt-1.5">Meses</span>
+                </div>
+                <div class="bg-[#fdf4f5] border border-[#8B1E2D]/20 rounded-xl py-3 px-1 flex flex-col items-center justify-center">
+                    <span id="counterDays" class="font-serif font-semibold text-2xl sm:text-3xl text-[#8B1E2D] leading-none">0</span>
+                    <span class="font-sans text-[9px] tracking-[0.18em] uppercase text-muted mt-1.5">Días</span>
+                </div>
+                <div class="bg-[#fdf4f5] border border-[#8B1E2D]/20 rounded-xl py-3 px-1 flex flex-col items-center justify-center">
+                    <span id="counterHours" class="font-serif font-semibold text-2xl sm:text-3xl text-[#8B1E2D] leading-none">00</span>
+                    <span class="font-sans text-[9px] tracking-[0.18em] uppercase text-muted mt-1.5">Horas</span>
+                </div>
+                <div class="bg-[#fdf4f5] border border-[#8B1E2D]/20 rounded-xl py-3 px-1 flex flex-col items-center justify-center">
+                    <span id="counterMinutes" class="font-serif font-semibold text-2xl sm:text-3xl text-[#8B1E2D] leading-none">00</span>
+                    <span class="font-sans text-[9px] tracking-[0.18em] uppercase text-muted mt-1.5">Minutos</span>
+                </div>
+                <div class="bg-[#fdf4f5] border border-[#8B1E2D]/20 rounded-xl py-3 px-1 flex flex-col items-center justify-center">
+                    <span id="counterSeconds" class="font-serif font-semibold text-2xl sm:text-3xl text-[#B91C1C] leading-none">00</span>
+                    <span class="font-sans text-[9px] tracking-[0.18em] uppercase text-muted mt-1.5">Segundos</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Separador -->
+        <div class="flex items-center justify-center gap-3 text-[#8B1E2D]/50">
+            <span class="h-px w-16 bg-[#8B1E2D]/20"></span>
+            <span class="text-sm text-[#8B1E2D]">♥</span>
+            <span class="h-px w-16 bg-[#8B1E2D]/20"></span>
+        </div>
+
+        <!-- 7. Dónde nos conocimos -->
+        <section class="w-full max-w-md mx-auto bg-offwhite border border-[#8B1E2D]/25 rounded-2xl px-6 py-9 sm:px-9 sm:py-10 text-center soft-shadow animate-fade-up delay-3 relative overflow-hidden">
+            <div class="mx-auto w-fit px-4 py-1 rounded-full border border-dashed border-[#8B1E2D]/45 bg-[#fdf4f5] inline-flex items-center gap-1.5 mb-4">
+                <svg class="w-3.5 h-3.5 text-[#8B1E2D]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.373-6-10a6 6 0 1112 0c0 4.627-6 10-6 10z"/>
+                    <circle cx="12" cy="11" r="2.2" fill="currentColor"/>
+                </svg>
+                <span class="font-sans text-[9px] tracking-[0.22em] uppercase text-[#8B1E2D] font-medium">
+                    El lugar donde todo empezó
+                </span>
+            </div>
+
+            <h2 class="font-serif italic text-[2rem] leading-tight text-ink mb-2">
+                Dónde nos conocimos
+            </h2>
+
+            <div class="my-4 py-3.5 px-4 rounded-xl bg-[#fdf4f5] border border-[#8B1E2D]/15 inline-block w-full max-w-xs">
+                <p class="font-serif font-semibold text-xl sm:text-2xl text-[#8B1E2D] leading-snug">
+                    Hotel Sheraton Ambassador
+                </p>
+                <p class="font-sans text-[10px] tracking-[0.2em] uppercase text-muted mt-1">
+                    Centro de Monterrey, N.L.
+                </p>
+            </div>
+
+            <p class="font-serif italic text-lg sm:text-[1.18rem] leading-relaxed text-[#4f262e] max-w-xs mx-auto">
+                “En medio del corazón de Monterrey nació nuestra historia. Ese lugar siempre tendrá un rincón especial en mi memoria porque ahí coincidimos y mi vida cambió para bien.”
+            </p>
+        </section>
+
+        <!-- Separador -->
+        <div class="flex items-center justify-center gap-3 text-[#8B1E2D]/50">
+            <span class="h-px w-16 bg-[#8B1E2D]/20"></span>
+            <span class="text-sm text-[#8B1E2D]">♥</span>
+            <span class="h-px w-16 bg-[#8B1E2D]/20"></span>
+        </div>
+
+        <!-- 8. Lo que más amo de Esmeralda -->
+        <section class="w-full max-w-md mx-auto bg-offwhite border border-[#8B1E2D]/25 rounded-2xl px-7 py-10 sm:px-9 sm:py-12 text-center soft-shadow animate-fade-up delay-4">
+            <p class="font-sans text-[10px] tracking-[0.26em] uppercase text-[#8B1E2D] mb-2">
+                Siempre tan orgulloso de ti
+            </p>
+            <h2 class="font-serif italic text-[2rem] sm:text-[2.25rem] leading-tight text-ink mb-7">
+                Lo que más amo de Esmeralda
+            </h2>
+
+            <ul class="space-y-4 text-center max-w-xs mx-auto font-sans text-[13px] leading-relaxed text-[#4f262e]">
+                <li class="flex flex-col items-center gap-1">
+                    <span class="text-[#B91C1C] text-xs">♥</span>
+                    <span>Tu fuerza para seguir adelante sin importar los obstáculos de la vida</span>
+                </li>
+                <li class="flex flex-col items-center gap-1">
+                    <span class="text-[#B91C1C] text-xs">♥</span>
+                    <span>La mujer tan increíble que eres y siempre has sido</span>
+                </li>
+                <li class="flex flex-col items-center gap-1">
+                    <span class="text-[#B91C1C] text-xs">♥</span>
+                    <span>Tu forma de no rendirte jamás y brillar con luz propia</span>
+                </li>
+                <li class="flex flex-col items-center gap-1">
+                    <span class="text-[#B91C1C] text-xs">♥</span>
+                    <span>El orgullo enorme que siento cada día de caminar a tu lado</span>
+                </li>
+                <li class="flex flex-col items-center gap-1">
+                    <span class="text-[#B91C1C] text-xs">♥</span>
+                    <span>Tu corazón noble, tu paciencia y tu sonrisa que lo ilumina todo</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Separador -->
+        <div class="flex items-center justify-center gap-3 text-[#8B1E2D]/50">
+            <span class="h-px w-16 bg-[#8B1E2D]/20"></span>
+            <span class="text-sm text-[#8B1E2D]">♥</span>
+            <span class="h-px w-16 bg-[#8B1E2D]/20"></span>
+        </div>
+
+        <!-- 9. Ruleta de Citas -->
+        <section class="w-full max-w-md mx-auto bg-offwhite border border-[#8B1E2D]/25 rounded-2xl px-5 py-9 sm:px-8 sm:py-10 text-center soft-shadow animate-fade-up delay-4">
+            <p class="font-sans text-[10px] tracking-[0.26em] uppercase text-[#8B1E2D] mb-1">
+                ♥ ¿Qué hacemos hoy? ♥
+            </p>
+            <h2 class="font-serif italic text-[2rem] leading-tight text-ink mb-2">
+                Ruleta de Citas
+            </h2>
+            <p class="font-sans text-xs text-muted mb-6">
+                Gírala y dejemos que el destino elija nuestra próxima cita
+            </p>
+
+            <!-- Contenedor de la ruleta con flecha indicadora -->
+            <div class="relative w-[280px] h-[280px] sm:w-[310px] sm:h-[310px] mx-auto flex items-center justify-center mb-6">
+                <!-- Puntero rojo vino oscuro en la parte superior -->
+                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 drop-shadow-md">
+                    <svg width="28" height="32" viewBox="0 0 28 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 32L2 4C1.2 2.2 2.5 0 4.5 0H23.5C25.5 0 26.8 2.2 26 4L14 32Z" fill="#5c111b" stroke="#fffafa" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <!-- Ruleta Canvas -->
+                <div class="w-full h-full rounded-full p-1.5 bg-gradient-to-br from-[#8B1E2D] via-[#B91C1C] to-[#5c111b] shadow-lg flex items-center justify-center">
+                    <canvas id="rouletteCanvas" width="320" height="320" class="w-full h-full rounded-full block"></canvas>
+                </div>
+
+                <!-- Centro con corazón -->
+                <div class="absolute w-11 h-11 rounded-full bg-[#fffafa] border-4 border-[#8B1E2D] shadow-md flex items-center justify-center z-10 pointer-events-none">
+                    <span class="text-[#8B1E2D] text-base leading-none">♥</span>
+                </div>
+            </div>
+
+            <!-- Botón Girar -->
+            <button id="spinRouletteBtn" type="button" class="wax-seal font-sans text-[11px] tracking-[0.22em] uppercase text-[#fffafa] px-8 py-3 rounded-full transition active:scale-95 hover:brightness-110 inline-flex items-center gap-2 disabled:opacity-60">
+                <span>♥</span>
+                <span id="spinBtnLabel">Girar Ruleta</span>
+            </button>
+
+            <!-- Resultado de la ruleta -->
+            <div id="rouletteResult" class="hidden mt-6 bg-[#fdf4f5] border border-[#8B1E2D]/30 rounded-xl p-5 transition-all duration-500">
+                <p id="rouletteResultTitle" class="font-serif italic text-3xl text-[#8B1E2D] mb-1.5"></p>
+                <p id="rouletteResultNote" class="font-sans text-xs text-ink/80 mb-4"></p>
+                <button id="spinAgainBtn" type="button" class="font-sans text-[10px] tracking-[0.18em] uppercase text-[#8B1E2D] border border-[#8B1E2D]/40 hover:bg-[#8B1E2D] hover:text-white px-5 py-2 rounded-full transition">
+                    Girar de nuevo
+                </button>
+            </div>
+        </section>
+
+        <!-- 10. Cierre limpio y minimalista -->
+        <footer class="w-full max-w-md mx-auto flex flex-col items-center gap-4 pt-2 pb-8 text-center">
+            <p class="font-serif italic text-2xl text-[#8B1E2D]">
+                Con amor, Christian ♥
+            </p>
+            <button id="openQrBtn" type="button" class="inline-flex items-center gap-2 font-sans text-[10px] tracking-[0.2em] uppercase text-[#fffafa] bg-[#8B1E2D] hover:bg-[#991B1B] px-6 py-2.5 rounded-full transition active:scale-95 shadow-sm">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/>
+                </svg>
+                Ver QR
+            </button>
+        </footer>
+    </main>
+
+    <!-- Modal de Código QR -->
+    <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-offwhite border border-[#8B1E2D]/30 rounded-2xl p-6 max-w-xs w-full text-center soft-shadow relative">
+            <button id="closeQrBtn" type="button" aria-label="Cerrar" class="absolute top-3 right-3 text-muted hover:text-[#8B1E2D] p-1">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <p class="font-serif italic text-2xl text-[#8B1E2D] mb-1">Para Esmeralda</p>
+            <p class="font-sans text-[10px] tracking-[0.18em] uppercase text-muted mb-4">Escanea para abrir</p>
+            <div id="qrcodeContainer" class="flex justify-center bg-white p-3 rounded-xl border border-[#8B1E2D]/20 mx-auto w-fit mb-4"></div>
+            <div class="flex flex-col gap-2">
+                <button id="copyDedicationBtn" type="button" class="w-full font-sans text-[10px] tracking-[0.18em] uppercase border border-[#8B1E2D]/40 text-[#8B1E2D] hover:bg-[#fdf4f5] py-2 rounded-full transition">
+                    Copiar dedicatoria
+                </button>
+                <button id="closeQrFooterBtn" type="button" class="w-full font-sans text-[10px] tracking-[0.2em] uppercase bg-[#8B1E2D] hover:bg-[#991B1B] text-[#fffafa] py-2.5 rounded-full transition">
+                    Listo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none transition-opacity duration-300 bg-[#8B1E2D] text-[#fffafa] font-sans text-[11px] tracking-wide px-5 py-2.5 rounded-full shadow-lg text-center max-w-[90vw]"></div>
+
+    <script>
+        (function () {
+            // Helper para Toast
+            const toast = document.getElementById('toast');
+            let toastTimer = null;
+            function showToast(msg) {
+                if (!toast) return;
+                toast.textContent = msg;
+                toast.classList.remove('opacity-0');
+                toast.classList.add('opacity-100');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('opacity-100');
+                    toast.classList.add('opacity-0');
+                }, 2600);
+            }
+
+            // =========================================================
+            // 1. REPRODUCTOR DE AUDIO REAL (iPhone/Safari & Desktop)
+            // =========================================================
+            const songAudio = document.getElementById('songAudio');
+            const audioFileInput = document.getElementById('audioFileInput');
+            const audioFileStatus = document.getElementById('audioFileStatus');
+            const playToggleBtn = document.getElementById('playToggleBtn');
+            const playIcon = document.getElementById('playIcon');
+            const pauseIcon = document.getElementById('pauseIcon');
+            const vinylIcon = document.getElementById('vinylIcon');
+            const progressSlider = document.getElementById('progressSlider');
+            const currentTimeLabel = document.getElementById('currentTimeLabel');
+            const totalDurationLabel = document.getElementById('totalDurationLabel');
+
+            let currentAudioUrl = null;
+            let hasLoadedAudio = false;
+            let isSeeking = false;
+
+            function formatTime(sec) {
+                if (!isFinite(sec) || sec < 0) return '0:00';
+                const m = Math.floor(sec / 60);
+                const s = Math.floor(sec % 60);
+                return `${m}:${s < 10 ? '0' : ''}${s}`;
+            }
+
+            function setPlayingUI(isPlaying) {
+                if (isPlaying) {
+                    playIcon.classList.add('hidden');
+                    pauseIcon.classList.remove('hidden');
+                    vinylIcon.classList.add('vinyl-spinning');
+                } else {
+                    playIcon.classList.remove('hidden');
+                    pauseIcon.classList.add('hidden');
+                    vinylIcon.classList.remove('vinyl-spinning');
+                }
+            }
+
+            songAudio.addEventListener('play', () => setPlayingUI(true));
+            songAudio.addEventListener('pause', () => setPlayingUI(false));
+            songAudio.addEventListener('ended', () => {
+                setPlayingUI(false);
+                progressSlider.value = 0;
+                currentTimeLabel.textContent = '0:00';
+            });
+
+            songAudio.addEventListener('loadedmetadata', () => {
+                totalDurationLabel.textContent = formatTime(songAudio.duration);
+            });
+
+            songAudio.addEventListener('timeupdate', () => {
+                if (isSeeking || !songAudio.duration) return;
+                const pct = (songAudio.currentTime / songAudio.duration) * 100;
+                progressSlider.value = pct;
+                currentTimeLabel.textContent = formatTime(songAudio.currentTime);
+            });
+
+            songAudio.addEventListener('error', () => {
+                if (!hasLoadedAudio) return;
+                hasLoadedAudio = false;
+                setPlayingUI(false);
+                audioFileStatus.textContent = 'No se pudo reproducir este formato. Prueba con un archivo .mp3 o .m4a.';
+                audioFileStatus.className = 'font-sans text-[10px] tracking-[0.06em] text-rose-200 bg-rose-950/60 border border-rose-400/40 text-center max-w-full px-3 py-1 rounded-full';
+                showToast('Formato de audio no compatible');
+            });
+
+            audioFileInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+
+                if (currentAudioUrl) {
+                    URL.revokeObjectURL(currentAudioUrl);
+                }
+
+                currentAudioUrl = URL.createObjectURL(file);
+                songAudio.src = currentAudioUrl;
+                songAudio.load();
+                hasLoadedAudio = true;
+
+                audioFileStatus.textContent = `Canción lista: ${file.name}`;
+                audioFileStatus.className = 'font-sans text-[10px] tracking-[0.06em] text-emerald-200 bg-emerald-950/50 border border-emerald-400/30 text-center truncate max-w-full px-3 py-1 rounded-full';
+
+                progressSlider.value = 0;
+                currentTimeLabel.textContent = '0:00';
+                totalDurationLabel.textContent = '0:00';
+                setPlayingUI(false);
+
+                e.target.value = '';
+                showToast('Canción cargada ♥ Toca Play');
+            });
+
+            playToggleBtn.addEventListener('click', () => {
+                if (!hasLoadedAudio) {
+                    showToast('Primero toca "Subir canción MP3 / M4A"');
+                    return;
+                }
+                if (songAudio.paused) {
+                    const playPromise = songAudio.play();
+                    if (playPromise !== undefined) {
+                        playPromise.catch(() => {
+                            setPlayingUI(false);
+                            showToast('El navegador bloqueó el audio o el formato no es compatible');
+                        });
+                    }
+                } else {
+                    songAudio.pause();
+                }
+            });
+
+            progressSlider.addEventListener('input', () => {
+                isSeeking = true;
+                if (songAudio.duration) {
+                    const previewTime = (Number(progressSlider.value) / 100) * songAudio.duration;
+                    currentTimeLabel.textContent = formatTime(previewTime);
+                }
+            });
+
+            progressSlider.addEventListener('change', () => {
+                if (hasLoadedAudio && songAudio.duration) {
+                    songAudio.currentTime = (Number(progressSlider.value) / 100) * songAudio.duration;
+                }
+                isSeeking = false;
+            });
+
+            // =========================================================
+            // 2. CARTA INTERACTIVA (Sello de lacre)
+            // =========================================================
+            const toggleLetterBtn = document.getElementById('toggleLetterBtn');
+            const toggleLetterLabel = document.getElementById('toggleLetterLabel');
+            const letterContent = document.getElementById('letterContent');
+            const letterClosedState = document.getElementById('letterClosedState');
+            let isLetterOpen = true;
+
+            toggleLetterBtn.addEventListener('click', () => {
+                isLetterOpen = !isLetterOpen;
+                if (isLetterOpen) {
+                    letterContent.classList.remove('hidden');
+                    letterClosedState.classList.add('hidden');
+                    toggleLetterLabel.textContent = 'Cerrar';
+                } else {
+                    letterContent.classList.add('hidden');
+                    letterClosedState.classList.remove('hidden');
+                    toggleLetterLabel.textContent = 'Ver recuerdo';
+                }
+            });
+
+            // =========================================================
+            // 3. SUBIDA DE FOTOS EN LOS 5 MARCOS POLAROID
+            // =========================================================
+            const uploadInputs = document.querySelectorAll('.polaroid-upload-input');
+            uploadInputs.forEach((input) => {
+                input.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    if (!file.type.startsWith('image/')) {
+                        showToast('Por favor selecciona una imagen válida');
+                        return;
+                    }
+                    const targetImg = document.getElementById(input.getAttribute('data-target'));
+                    if (!targetImg) return;
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        targetImg.src = event.target.result;
+                        showToast('Foto actualizada ♥');
+                    };
+                    reader.readAsDataURL(file);
+                });
+            });
+
+            // =========================================================
+            // 4. CONTADOR DE TIEMPO JUNTOS (Desde el 7 de octubre de 2023)
+            // =========================================================
+            const counterYears = document.getElementById('counterYears');
+            const counterMonths = document.getElementById('counterMonths');
+            const counterDays = document.getElementById('counterDays');
+            const counterHours = document.getElementById('counterHours');
+            const counterMinutes = document.getElementById('counterMinutes');
+            const counterSeconds = document.getElementById('counterSeconds');
+
+            const startDate = new Date(2023, 9, 7, 0, 0, 0); // Mes 9 = Octubre
+
+            function padTwo(num) {
+                return num < 10 ? '0' + num : String(num);
+            }
+
+            function updateTogetherCounter() {
+                const now = new Date();
+                if (now < startDate) return;
+
+                let years = now.getFullYear() - startDate.getFullYear();
+                let months = now.getMonth() - startDate.getMonth();
+                let days = now.getDate() - startDate.getDate();
+
+                if (days < 0) {
+                    months -= 1;
+                    const prevMonthLastDay = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+                    days += prevMonthLastDay;
+                }
+                if (months < 0) {
+                    years -= 1;
+                    months += 12;
+                }
+
+                if (counterYears) counterYears.textContent = years;
+                if (counterMonths) counterMonths.textContent = months;
+                if (counterDays) counterDays.textContent = days;
+                if (counterHours) counterHours.textContent = padTwo(now.getHours());
+                if (counterMinutes) counterMinutes.textContent = padTwo(now.getMinutes());
+                if (counterSeconds) counterSeconds.textContent = padTwo(now.getSeconds());
+            }
+
+            updateTogetherCounter();
+            setInterval(updateTogetherCounter, 1000);
+
+            // =========================================================
+            // 5. RULETA DE CITAS (Canvas HD con 8 incisos visibles)
+            // =========================================================
+            const dateOptions = [
+                { label: 'Ir a comer', note: 'Tú eliges el lugar y yo invito con mucho gusto.', color: '#8B1E2D', textColor: '#FFFFFF' },
+                { label: 'Ir al cine', note: 'Palomitas grandes, peli favorita y tu mano en la mía.', color: '#FDF2F4', textColor: '#8B1E2D' },
+                { label: 'Café y plática', note: 'Una tarde sin prisas y algo dulce para compartir.', color: '#B91C1C', textColor: '#FFFFFF' },
+                { label: 'Noche de pelis', note: 'Cobija, botanas y abrazos toda la noche.', color: '#C95B6A', textColor: '#FFFFFF' },
+                { label: 'Paseo de noche', note: 'Caminar sin rumbo y reírnos de todo.', color: '#8B1E2D', textColor: '#FFFFFF' },
+                { label: 'Postre juntos', note: 'Helado, pastel o crepa... lo que se te antoje.', color: '#FDF2F4', textColor: '#8B1E2D' },
+                { label: 'Cena romántica', note: 'Una noche especial solo para celebrar lo nuestro.', color: '#B91C1C', textColor: '#FFFFFF' },
+                { label: 'Plan sorpresa', note: 'Christian prepara todo... ¡solo ponte guapa!', color: '#C95B6A', textColor: '#FFFFFF' }
+            ];
+
+            const canvas = document.getElementById('rouletteCanvas');
+            const ctx = canvas.getContext('2d');
+            const spinBtn = document.getElementById('spinRouletteBtn');
+            const spinBtnLabel = document.getElementById('spinBtnLabel');
+            const spinAgainBtn = document.getElementById('spinAgainBtn');
+            const resultCard = document.getElementById('rouletteResult');
+            const resultTitle = document.getElementById('rouletteResultTitle');
+            const resultNote = document.getElementById('rouletteResultNote');
+
+            const numSlices = dateOptions.length;
+            const sliceArc = (2 * Math.PI) / numSlices;
+            let currentAngleRad = 0;
+            let isSpinning = false;
+
+            function drawRoulette(rotationRad) {
+                const width = canvas.width;
+                const height = canvas.height;
+                const centerX = width / 2;
+                const centerY = height / 2;
+                const radius = Math.min(centerX, centerY) - 4;
+
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < numSlices; i++) {
+                    const startAngle = rotationRad + i * sliceArc;
+                    const endAngle = startAngle + sliceArc;
+                    const option = dateOptions[i];
+
+                    ctx.beginPath();
+                    ctx.moveTo(centerX, centerY);
+                    ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                    ctx.closePath();
+                    ctx.fillStyle = option.color;
+                    ctx.fill();
+
+                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = '#FFFFFF';
+                    ctx.stroke();
+
+                    ctx.save();
+                    ctx.translate(centerX, centerY);
+                    ctx.rotate(startAngle + sliceArc / 2);
+                    ctx.textAlign = 'right';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = option.textColor;
+                    ctx.font = '600 13.5px Montserrat, system-ui, sans-serif';
+                    ctx.fillText(option.label, radius - 16, 0);
+                    ctx.restore();
+                }
+            }
+
+            drawRoulette(currentAngleRad);
+
+            function easeOutCubic(t) {
+                return 1 - Math.pow(1 - t, 3);
+            }
+
+            function spinRoulette() {
+                if (isSpinning) return;
+                isSpinning = true;
+                spinBtn.disabled = true;
+                spinBtnLabel.textContent = 'Girando...';
+                resultCard.classList.add('hidden');
+
+                const winningIndex = Math.floor(Math.random() * numSlices);
+                const pointerAngle = -Math.PI / 2;
+                const sliceCenterAngle = winningIndex * sliceArc + sliceArc / 2;
+
+                const extraFullTurns = (5 + Math.floor(Math.random() * 2)) * 2 * Math.PI;
+                const currentMod = currentAngleRad % (2 * Math.PI);
+                let targetMod = (pointerAngle - sliceCenterAngle) % (2 * Math.PI);
+                if (targetMod < 0) targetMod += 2 * Math.PI;
+                let normalizedCurrent = currentMod < 0 ? currentMod + 2 * Math.PI : currentMod;
+                let delta = targetMod - normalizedCurrent;
+                if (delta < 0) delta += 2 * Math.PI;
+
+                const startAngle = currentAngleRad;
+                const totalDelta = extraFullTurns + delta;
+                const durationMs = 4000;
+                const startTime = performance.now();
+
+                function animateSpin(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / durationMs, 1);
+                    const eased = easeOutCubic(progress);
+                    currentAngleRad = startAngle + totalDelta * eased;
+                    drawRoulette(currentAngleRad);
+
+                    if (progress < 1) {
+                        requestAnimationFrame(animateSpin);
+                    } else {
+                        const winner = dateOptions[winningIndex];
+                        resultTitle.textContent = `¡Nos toca: ${winner.label}! ♥`;
+                        resultNote.textContent = winner.note;
+                        resultCard.classList.remove('hidden');
+                        showToast(`¡Nos toca: ${winner.label}! ♥`);
+                        isSpinning = false;
+                        spinBtn.disabled = false;
+                        spinBtnLabel.textContent = 'Girar Ruleta';
+                    }
+                }
+
+                requestAnimationFrame(animateSpin);
+            }
+
+            spinBtn.addEventListener('click', spinRoulette);
+            spinAgainBtn.addEventListener('click', spinRoulette);
+
+            // =========================================================
+            // 6. MODAL DE CÓDIGO QR Y COPIAR DEDICATORIA
+            // =========================================================
+            const openQrBtn = document.getElementById('openQrBtn');
+            const closeQrBtn = document.getElementById('closeQrBtn');
+            const closeQrFooterBtn = document.getElementById('closeQrFooterBtn');
+            const copyDedicationBtn = document.getElementById('copyDedicationBtn');
+            const qrModal = document.getElementById('qrModal');
+            const qrcodeContainer = document.getElementById('qrcodeContainer');
+            let qrGenerated = false;
+
+            function openQrModal() {
+                qrModal.classList.remove('hidden');
+                qrModal.classList.add('flex');
+                if (!qrGenerated) {
+                    qrcodeContainer.innerHTML = '';
+                    const urlToEncode = window.location.href || 'https://esmeralda-y-christian.love';
+                    new QRCode(qrcodeContainer, {
+                        text: urlToEncode,
+                        width: 170,
+                        height: 170,
+                        colorDark: '#8B1E2D',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+                    qrGenerated = true;
+                }
+            }
+
+            function closeQrModal() {
+                qrModal.classList.add('hidden');
+                qrModal.classList.remove('flex');
+            }
+
+            openQrBtn.addEventListener('click', openQrModal);
+            closeQrBtn.addEventListener('click', closeQrModal);
+            closeQrFooterBtn.addEventListener('click', closeQrModal);
+            qrModal.addEventListener('click', (e) => {
+                if (e.target === qrModal) closeQrModal();
+            });
+
+            copyDedicationBtn.addEventListener('click', () => {
+                const text = 'Para Esmeralda: Te amo de una forma que no cabe en palabras. Eres mi hogar, mi orgullo y mi persona favorita en el mundo entero. Con amor, Christian ♥';
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Dedicatoria copiada ♥');
+                } catch (err) {
+                    showToast('No se pudo copiar');
+                }
+                document.body.removeChild(tempInput);
+            });
+        })();
+    </script>
+</body>
+</html>
